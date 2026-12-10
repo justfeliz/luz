@@ -1,0 +1,1 @@
+ALTER TABLE public.payment_settings ADD COLUMN IF NOT EXISTS gateway_fees jsonb NOT NULL DEFAULT '{}'::jsonb;

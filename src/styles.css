@@ -1,0 +1,465 @@
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/tiktok-sans";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --shadow-checkout: var(--checkout-shadow);
+  --shadow-gold: var(--gold-shadow);
+  --color-pix: var(--pix);
+  --color-tt: var(--tt);
+  --color-tt-teal: var(--tt-teal);
+  --color-tt-green: var(--tt-green);
+  --color-tt-holly: var(--tt-holly);
+  --color-tt-pink: var(--tt-pink);
+  --color-tt-gold: var(--tt-gold);
+  --color-tt-gold-foreground: var(--tt-gold-foreground);
+  --color-tt-page: var(--tt-page);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0 0);
+  --order-tracking-link: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --pix: oklch(0.716 0.113 181);
+  --loading-background: oklch(0.21 0.006 286 / 92%);
+  --loading-text: oklch(0.92 0.003 286);
+  --loading-shadow: 0 10px 30px oklch(0 0 0 / 18%);
+  --checkout-shadow: 0 -4px 18px color-mix(in oklab, var(--foreground) 8%, transparent);
+  --tt: oklch(0.64 0.24 13);
+  --tt-teal: oklch(0.72 0.12 195);
+  --tt-green: oklch(0.6 0.15 155);
+  --tt-holly: oklch(0.42 0.13 155);
+  --tt-pink: oklch(0.95 0.03 10);
+  --tt-gold: oklch(0.55 0.1 70);
+  --tt-gold-foreground: oklch(0.99 0.01 90);
+  --gold-shadow: 0 6px 18px -8px color-mix(in oklab, var(--tt-gold) 60%, transparent);
+  --tt-page: oklch(0.97 0 0);
+  --gradient-price: linear-gradient(90deg, oklch(0.62 0.24 15), oklch(0.68 0.2 40));
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --order-tracking-link: oklch(0 0 0);
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility bg-price { background-image: var(--gradient-price); }
+a[data-enviou-rastreio]:not([data-enviou-rastreio="icone"]) {
+  color: var(--order-tracking-link);
+}
+body { font-family: "TikTok Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+/* Mobile-first: trava zoom por gesto e o "pulo" de rolagem além do fim da página */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  touch-action: pan-x pan-y;
+}
+
+.store-loading {
+  animation: store-loading-out 180ms ease 760ms both;
+}
+
+.store-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: 1.05rem 1.4rem;
+  border-radius: .8rem;
+  background: var(--loading-background);
+  box-shadow: var(--loading-shadow);
+}
+
+.store-loading-dots {
+  position: relative;
+  width: 2rem;
+  height: .6rem;
+  flex: none;
+}
+
+.store-loading-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 999px;
+}
+
+.store-loading-dot-cyan {
+  background: var(--color-tt-teal);
+  animation: store-loading-swap-a 500ms ease-in-out infinite alternate;
+}
+
+.store-loading-dot-red {
+  background: var(--color-tt);
+  animation: store-loading-swap-b 500ms ease-in-out infinite alternate;
+}
+
+.store-loading-text {
+  font-size: .8rem;
+  color: var(--loading-text);
+}
+
+@keyframes store-loading-swap-a {
+  from { translate: 0 0; }
+  to { translate: 1.4rem 0; }
+}
+
+@keyframes store-loading-swap-b {
+  from { translate: 1.4rem 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes store-loading-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-loading,
+  .store-loading-dot-cyan,
+  .store-loading-dot-red {
+    animation: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  img { -webkit-user-drag: none; }
+}
+
+@keyframes express-glow {
+  0%, 100% {
+    box-shadow: var(--gold-shadow), 0 0 0 0 color-mix(in oklab, var(--tt-gold) 34%, transparent);
+  }
+  50% {
+    box-shadow: var(--gold-shadow), 0 0 0 4px color-mix(in oklab, var(--tt-gold) 16%, transparent);
+  }
+}
+
+.animate-express {
+  animation: express-glow 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-express {
+    animation: none;
+  }
+}
+
+/* Pix payment reference palette, scoped independently from the admin theme. */
+.pix-payment-screen {
+  --pix-aura-green: oklch(0.962 0.044 156);
+  --pix-aura-blue: oklch(0.951 0.026 236);
+  --pix-aura-pink: oklch(0.969 0.015 12);
+  --pix-clock: oklch(0.705 0.187 47);
+  --pix-on-accent: oklch(1 0 0);
+  --pix-brand-surface: oklch(0.958 0.012 235);
+  --pix-code-surface: oklch(0.985 0.002 247);
+  --pix-payment-accent: oklch(0.65 0.235 14);
+  --pix-official: oklch(0.52 0.11 162);
+  --pix-official-surface: oklch(0.979 0.022 166);
+  --pix-code-shadow: 0 4px 24px color-mix(in oklab, var(--foreground) 8%, transparent);
+  --pix-clock-shadow: 0 4px 14px color-mix(in oklab, var(--pix-clock) 35%, transparent);
+}
+.pix-payment-aura { background: linear-gradient(180deg, var(--pix-aura-green), var(--pix-aura-blue) 35%, var(--pix-aura-pink) 70%, var(--background)); }
+.pix-clock-badge { background: var(--pix-clock); color: var(--pix-on-accent); box-shadow: var(--pix-clock-shadow); }
+.pix-timer-badge { background: var(--pix-payment-accent); color: var(--pix-on-accent); }
+.pix-code-card { background: var(--background); box-shadow: var(--pix-code-shadow); }
+.pix-brand-pill { background: var(--pix-brand-surface); }
+.pix-official-pill { color: var(--pix-official); background: var(--pix-official-surface); }
+.pix-code-field { background: var(--pix-code-surface); }
+.pix-copy-button { background: var(--pix-payment-accent); color: var(--pix-on-accent); }
+.pix-copy-button:hover:not(:disabled) { background: color-mix(in oklab, var(--pix-payment-accent) 90%, var(--foreground)); }
+
+/* Admin: scoped, high-contrast controls on black with vivid accents. */
+.admin-black {
+  --background: oklch(0.14 0.004 250);
+  --foreground: oklch(0.95 0.015 236);
+  --card: oklch(0.19 0.012 250);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0.012 250);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.77 0.091 238);
+  --primary-foreground: oklch(0.16 0.02 250);
+  --secondary: oklch(0.25 0.02 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.02 250);
+  --muted-foreground: oklch(0.868 0.037 236);
+  --accent: oklch(0.3 0.045 250);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.78 0.15 25);
+  --destructive-foreground: oklch(0.12 0 0);
+  --border: oklch(0.32 0.055 250);
+  --input: oklch(0.551 0.081 247);
+  --ring: oklch(0.77 0.091 238);
+  --c-green: oklch(0.72 0.19 150);
+  --c-blue: oklch(0.82 0 0);
+  --c-amber: oklch(0.84 0.17 85);
+  --c-pink: oklch(0.32 0 0);
+  --c-violet: oklch(0.7 0 0);
+  --c-red: oklch(0.7 0.13 25);
+  --c-cyan: oklch(0.86 0 0);
+  --c-slate: oklch(0.74 0.025 250);
+  --admin-field: oklch(0.19 0.012 250);
+  --admin-disabled: oklch(0.26 0.02 250);
+  --admin-disabled-text: oklch(0.7 0.02 236);
+  --admin-selected: oklch(0.3 0.06 250);
+  --admin-card-shadow: 0 16px 40px -28px var(--background);
+  --admin-focus-shadow: 0 0 0 2px var(--background), 0 0 0 5px var(--ring);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: 0;
+  min-height: 100vh;
+  color-scheme: dark;
+  background: var(--background);
+}
+.admin-black [data-slot="card"], .admin-black .rounded-xl.border {
+  min-width: 0;
+  border-radius: 24px;
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: var(--admin-card-shadow);
+}
+.admin-black header { background: var(--background); border-bottom-color: var(--c-pink); }
+.admin-black .kpi {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--kc) 18%, var(--card)), var(--card) 85%);
+  border-color: color-mix(in oklab, var(--kc) 55%, var(--border));
+}
+.admin-black .kpi .kv { color: var(--foreground); font-size: 1.75rem; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; margin-block: .35rem; }
+.admin-black .tabbtn-active { background: var(--admin-selected); color: var(--foreground); border: 1px solid var(--c-pink); }
+.admin-black .admin-tab-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; color: var(--tab-color); background: color-mix(in oklab, var(--tab-color) 16%, var(--background)); }
+.admin-black .admin-tab-icon-dash { --tab-color: var(--c-green); }
+.admin-black .admin-tab-icon-pedidos { --tab-color: var(--c-blue); }
+.admin-black .admin-tab-icon-leads { --tab-color: var(--c-cyan); }
+.admin-black .admin-tab-icon-pixel { --tab-color: var(--c-pink); }
+.admin-black .admin-tab-icon-gateway { --tab-color: var(--c-amber); }
+.admin-black .chip { border: 1px solid color-mix(in oklab, var(--kc) 60%, var(--border)); background: color-mix(in oklab, var(--kc) 12%, var(--background)); color: var(--kc); border-radius: 999px; padding: 3px 8px; font-size: 12px; line-height: 1.4; font-weight: 600; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.admin-black .section-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--kc); }
+.admin-black .section-title::before { content: ""; flex: none; width: 4px; height: 16px; border-radius: 4px; background: var(--kc); }
+.admin-black .pixel-mark { display:grid; place-items:center; width:56px; height:56px; flex:none; border-radius:8px; color:var(--c-pink); background:color-mix(in oklab,var(--c-pink) 16%,var(--background)); }
+.admin-black .pixel-status-band { border-block:1px solid color-mix(in oklab,var(--c-amber) 45%,var(--border)); background:color-mix(in oklab,var(--c-amber) 8%,var(--background)); }
+.admin-black .pixel-status-band > div > svg { color:var(--c-amber); }
+.admin-black .pixel-view-tabs { border-bottom:1px solid var(--border); }
+.admin-black .pixel-view-tab { border-radius:0; border-bottom:2px solid transparent; color:var(--muted-foreground); }
+.admin-black .pixel-view-tab[aria-selected="true"] { border-bottom-color:var(--c-pink); color:var(--foreground); background:color-mix(in oklab,var(--c-pink) 10%,var(--background)); }
+.admin-black .pixel-tone-green { --pixel-tone:var(--c-green); }
+.admin-black .pixel-tone-cyan { --pixel-tone:var(--c-cyan); }
+.admin-black .pixel-tone-amber { --pixel-tone:var(--c-amber); }
+.admin-black .pixel-tone-pink { --pixel-tone:var(--c-pink); }
+.admin-black .pixel-metric { min-width:0; border-radius:8px; border-color:color-mix(in oklab,var(--pixel-tone) 40%,var(--border)); background:color-mix(in oklab,var(--pixel-tone) 9%,var(--card)); }
+.admin-black .pixel-metric > svg { color:var(--pixel-tone); }
+.admin-black .pixel-step { border-radius:50%; background:var(--secondary); color:var(--c-cyan); }
+.admin-black .pixel-empty { border-radius:8px; background:var(--card); }
+.admin-black :is(input, select, textarea, [role="combobox"]) { min-width: 0; min-height: 44px; border-radius: 12px; background: var(--admin-field); border-color: var(--input); color: var(--foreground); }
+.admin-black :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 1; }
+.admin-black select option { background: var(--popover); color: var(--popover-foreground); }
+.admin-black button { min-height: 44px; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.admin-black :is(button, input, select, textarea, a, [role="combobox"]):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; box-shadow: var(--admin-focus-shadow); }
+.admin-black :is(input, select, textarea):focus-visible { border-color: var(--ring); }
+.admin-black :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--destructive); }
+.admin-black :is(button, input, select, textarea):disabled { opacity: 1; background: var(--admin-disabled); color: var(--admin-disabled-text); border-color: var(--border); cursor: not-allowed; box-shadow: none; transform: none; }
+.admin-black button:active:not(:disabled) { filter: brightness(.9); }
+.admin-black .revenue-bar { background: var(--c-green); }
+.admin-black .revenue-bar-empty { background: var(--secondary); }
+.admin-black .chart-day { border-radius: 6px; padding: 4px; border: 1px solid transparent; }
+.admin-black .chart-day[aria-pressed="true"] { background: var(--secondary); border-color: var(--c-cyan); }
+.admin-black ::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-black ::-webkit-scrollbar-thumb { background: var(--input); border-radius: 8px; }
+@media (hover: hover) {
+  .admin-black :is(input, select, textarea):hover:not(:disabled) { border-color: var(--muted-foreground); }
+  .admin-black .tabbtn-active:hover { background: var(--admin-selected); border-color: var(--c-cyan); }
+  .admin-black .order-item:hover, .admin-black .chart-day:hover { background: var(--accent); }
+}
+@media (max-width: 639px) {
+  .admin-black [data-slot="card"] { border-radius: 18px; }
+  .admin-black :is(input, select, textarea) { font-size: 16px; }
+  .admin-black .kpi .kv { font-size: 1.5rem; }
+  .admin-black .admin-nav { scroll-padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-black *, .admin-black *::before, .admin-black *::after { animation: none; transition: none; }
+}
+
+/* Mobile: bloqueia zoom (pinça, duplo toque e zoom automático em campos) e corte lateral.
+   overflow-x: clip (não hidden) para o body não virar uma segunda área de rolagem que prende a roda do mouse. */
+html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; max-width: 100%; width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+body > div, main { max-width: 100vw; overflow-x: clip; }
+img, video { max-width: 100%; }
+@media (max-width: 768px) { input, select, textarea { font-size: 16px !important; } }
+.admin-black .admin-tab-icon-falhas { --tab-color: var(--c-amber); }
+
+/* Admin redesign: depth, glow and vivid live-leads palette. */
+.admin-black { background: radial-gradient(1200px 500px at 10% -10%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%), radial-gradient(900px 500px at 110% 0%, oklch(0.3 0.09 250 / .4), transparent 60%), var(--background); background-attachment: fixed; }
+.admin-black header { background: color-mix(in oklab, var(--background) 75%, transparent); backdrop-filter: blur(14px); border-bottom-color: var(--border); }
+.admin-black .admin-brand { letter-spacing: 0; }
+.admin-black .admin-brand span { background: linear-gradient(90deg, oklch(0.77 0.091 238), oklch(0.868 0.037 236)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.admin-black .admin-nav button { border-radius: 999px; border: 1px solid transparent; }
+.admin-black .tabbtn-active { background: color-mix(in oklab, var(--primary) 18%, var(--card)); border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent); box-shadow: 0 0 20px -6px color-mix(in oklab, var(--primary) 60%, transparent); }
+.admin-black [data-slot="card"], .admin-black .rounded-xl.border { background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 4%, var(--card)), var(--card)); border-color: color-mix(in oklab, var(--foreground) 9%, transparent); }
+.admin-black .kpi { position: relative; overflow: hidden; }
+.admin-black .revenue-bar { background: linear-gradient(180deg, oklch(0.85 0.17 150), var(--c-green)); box-shadow: 0 0 14px -4px var(--c-green); }
+.admin-black .admin-leads { --c-cyan: oklch(0.8 0.11 220); --c-blue: oklch(0.78 0.1 260); --c-violet: oklch(0.8 0.1 310); --c-pink: oklch(0.78 0.13 30); }
+.admin-black .admin-leads .rounded-xl.border { box-shadow: 0 0 28px -14px var(--c-violet); }
+.admin-black .admin-leads .chip { font-weight: 700; }
+
+/* Admin premium typography and detailing. */
+.admin-black { font-family: "Urbanist", system-ui, sans-serif; }
+.admin-black :is(h1, h2, h3, .section-title, .kpi .kv) { font-family: "Urbanist", system-ui, sans-serif; letter-spacing: 0; }
+.admin-black .kpi .kl { text-transform: uppercase; letter-spacing: 0; font-size: 10.5px; font-weight: 700; }
+.admin-black .kpi { border-top: 1px solid color-mix(in oklab, var(--kc) 70%, transparent); }
+.admin-black .kpi .kv { background: linear-gradient(180deg, var(--foreground), color-mix(in oklab, var(--kc) 45%, var(--foreground))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.admin-black [data-slot="card"], .admin-black .rounded-xl.border { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent), 0 20px 50px -30px oklch(0 0 0 / .9); }
+.admin-black .section-title { text-transform: uppercase; letter-spacing: 0; font-size: 12.5px; }
+.admin-black .chip { backdrop-filter: blur(6px); letter-spacing: 0; }
+.admin-black .order-item { transition: transform .15s, background-color .15s; }
+@media (hover: hover) { .admin-black .order-item:hover { transform: translateY(-1px); } }
+/* Admin: always-visible buttons on dark surfaces. */
+.admin-black button.bg-primary:not(:disabled) { background: linear-gradient(180deg, oklch(0.83 0.07 236), oklch(0.62 0.09 238)); color: var(--primary-foreground); font-weight: 700; box-shadow: 0 6px 18px -8px oklch(0.62 0.09 238); }
+.admin-black :is(button, a).border-input:not(:disabled) { background: oklch(0.19 0.012 250); border: 1px solid oklch(0.551 0.081 247); color: var(--foreground); font-weight: 600; }
+.admin-black :is(button, a).border-input:not(:disabled):hover { background: oklch(0.26 0.02 250); border-color: var(--primary); }
+.admin-black.admin-dialog { min-height: 0; }
+/* Admin tab icons: monochrome, refined; glow only on the active tab. */
+.admin-black .admin-tab-icon { width: 28px; height: 28px; border-radius: 9px; color: var(--muted-foreground); background: color-mix(in oklab, var(--foreground) 6%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); }
+.admin-black .tabbtn-active .admin-tab-icon { color: var(--primary-foreground); background: linear-gradient(145deg, oklch(0.86 0.06 236), oklch(0.62 0.09 238)); border-color: transparent; box-shadow: 0 4px 14px -4px oklch(0.62 0.09 238); }
+
+.admin-black { --admin-chart-cyan: oklch(0.8 0.11 220); --admin-chart-violet: oklch(0.8 0.1 310); --admin-chart-coral: oklch(0.78 0.13 30); --admin-chart-neutral: oklch(0.75 0 0); --admin-chart-other: oklch(0.6 0 0); --admin-chart-pink: oklch(0.78 0.15 320); }

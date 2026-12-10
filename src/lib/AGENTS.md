@@ -1,0 +1,13 @@
+- Admin TikTok diagnostics analyze only sanitized technical JSON through the server-only Lovable AI Responses SDK and verify has_role(admin) before each call; they never create conversions or expose customer data.
+- Purchase uses one shared event name and paid-order event ID across Pixel and Events API, requires authoritative approval, and persists a sanitized HTTP/code response; never apply test_event_code to live orders.
+- PixNerva uses server-derived totals, decimal-string validation and compare-and-set status updates; token webhooks re-query the provider. Stable creation/renewal idempotency keys prevent duplicate charges within their validity window.
+- Use a per-order postback URL on the stable published origin; notifications require publication and verify the provider reference and amount before updating status.
+- A managed schedule calls /api/public/jobs/reconcile-payments to re-read open Pix orders from the provider and retry unaccepted TikTok Purchase reports, because a missed webhook or closed tab must not lose a sale or conversion.
+- TikTok Purchase (server + browser identify) sends email, E.164 phone and order external_id normalized and SHA-256 hashed via tiktok-hash; normalize Brazilian phone matching by length, and never send synthetic Purchase diagnostics. Capture location from Cloudflare first; lead identifiers supplement approved-order matching.
+- KirvusPay: charges never send callbackUrl (20-webhook cap); the owner-registered account webhook uses the shared secret-derived URL; webhooks trust the keyed payload; only the paced reconcile job reads status, honoring its polling block.
+- /pix-reserva is a database-free backup checkout that calls PixNerva directly and lists sales from PixNerva behind the PAINEL_RESERVA_SENHA secret, so sales can be generated and checked during backend outages.
+- Approved webhooks also flush recent paid orders missing Pushcut/TikTok, so alerts recover without the scheduler.
+- ElevyPay uses integer cents and token-authorized, provider-rechecked postbacks; disable automatic POST retries and renewals because its API documents no idempotency guarantee.
+- Dialog: paid orders post once to DIALOG_WEBHOOK_URL (dialog_sent_at claim; reconcile retries 24h).
+- Admin-entered integration keys live in integration_settings (no client grants); a global request middleware overlays them onto process.env (30s cache) so existing env-based code picks them up, and values are never returned to the browser.
+- Active tracker (TrackFinder/Dialog/both/none) is the ACTIVE_TRACKER row in integration_settings, overlaid on env; unset = both so existing sends keep working.

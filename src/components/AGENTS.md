@@ -1,0 +1,1 @@
+- Lazy-load admin sales charts and use the shared pure hourly/addon helpers so calculations remain testable without slowing the storefront.
