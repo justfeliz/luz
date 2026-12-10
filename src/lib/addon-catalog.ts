@@ -57,7 +57,7 @@ export const addonDetails: Record<AddonId, string[]> = {
   'arvore-natal-kit': ['Kit completo de árvore de Natal: árvore cheia, pisca-pisca LED, ponteira estrela e enfeites. Monte sua decoração em minutos.', 'Escolha a altura (120, 150 ou 180 cm), a cor (Verde ou Nevada) e a voltagem do pisca (110V ou 220V).', 'Kit 120 cm – 46 itens: árvore premium 110 galhos, pisca-pisca LED, ponteira estrela, 8 bolas vermelhas + 8 douradas, 6 bengalas, 1 festão e 12 laços.', 'Kit 150 cm – 58 itens: árvore, pisca-pisca LED, ponteira estrela, 12 bolas (5 cm), 6 bengalas, 1 festão, 12 tambores, 12 pacotinhos de presente e 12 laços.', 'Kit 180 cm – 58 itens: árvore, pisca LED 8 funções sequenciais, ponteira estrela, 12 bolas (5 cm), 6 bengalas, 1 festão, 12 tambores, 12 pacotinhos de presente e 12 laços.', 'Enviado exatamente como escolhido nas variações.'],
   'lanterna-ultra-brilho': [
     'Potência extrema: 58.000 lumens e LED Cree T6 para iluminação superior em qualquer ambiente.',
-    'Versatilidade total: foco ajustável e modos Alto/Baixo/SOS, ideal para caça, patrulha ou emergências.',
+    'Versatilidade total: foco ajustável e modos Alto/Baixo/SOS, ideal para caça ou falta de luz.',
     'Pronta para aventura: inclui 2 baterias recarregáveis 18650 e carregadores bivolt (110V/220V) e veicular para uso contínuo.',
     'Construção robusta: corpo em alumínio e LED com vida útil superior a 100.000 horas.',
     'Design inteligente com PCB que proporciona melhor consumo de energia.',
