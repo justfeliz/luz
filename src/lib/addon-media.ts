@@ -40,7 +40,7 @@ export const addonGallery: Partial<Record<AddonId, string[]>> = {
 
 /** Wider captioned images shown below the product description. */
 export const addonCreatives: Partial<Record<AddonId, string[]>> = {
-  'lanterna-ultra-brilho': ['/produto/creative-1.jpg', '/produto/creative-2.jpg', '/produto/creative-3.jpg', '/produto/creative-4.jpg', '/produto/creative-5.jpg', '/produto/creative-6.jpg'],
+  'lanterna-ultra-brilho': ['/produto/creative-1.jpg', '/produto/creative-2.jpg', '/produto/creative-3.jpg', '/produto/creative-4.jpg', '/produto/creative-6.jpg'],
 };
 
 export const addonVideos: Partial<Record<AddonId, string[]>> = {
