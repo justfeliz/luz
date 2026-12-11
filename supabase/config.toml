@@ -1,1 +1,4 @@
-project_id = "risdiwryhhzchatzdyow"
+project_id = "luzevela"
+
+[storage.buckets.payment-receipts]
+public = false
