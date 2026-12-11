@@ -261,6 +261,8 @@ function CheckoutPage() {
 
           {!product.id && <CheckoutBlenderPromo value={addons} onChange={setAddons} className="mt-5 border-t pt-5" />}
 
+          <CheckoutAddons value={addons} onChange={setAddons} {...(product.id ? { standaloneProductId: product.id } : {})} />
+
           <div className="mt-5 space-y-2">
             {shippingOptions.map((option) => {
               const active = ship === option.id;
@@ -286,7 +288,6 @@ function CheckoutPage() {
           </div>
         </section>
 
-        <CheckoutAddons value={addons} onChange={setAddons} {...(product.id ? { standaloneProductId: product.id } : {})} />
         <Gap />
         {productSaving > 0 && <>
           <Button onClick={() => setCouponOpen(!couponOpen)} variant="unstyled" size="unstyled" className="flex w-full items-center gap-2 px-4 py-4 text-left">

@@ -22,13 +22,14 @@ import garden from '@/assets/luzes-jardim-natal.webp.asset.json';
 import arvore from '@/assets/natal/arvore-1.jpg.asset.json';
 import type { AddonId } from '@/lib/checkout-rules';
 
-export const addonImage: Record<AddonId, string> = { 'lanterna-ultra-brilho': '/produto/lanterna-uso.jpg', 'projetor-papai-noel': santa.url, 'projetor-solar-natal': solar.url, 'luzes-jardim-natal': garden.url, 'arvore-natal-kit': arvore.url, 'frigideiras-caribe': frigideiras.url, 'mixer-m14': mixer.url, 'cesto-silicone': cesto.url, jacket: jacket.url, lavadora: lavadora.url, 'wash-kit': kit.url, athlon: athlon.url, compressor: compressor.url, charger: charger.url, comunicador: comunicador.url, luva: luva.url, lona: lona.url, cavalete: cavalete.url, 'mini-bomba': bomba.url, 'liquidificador-l99': liquidificador.url, 'panela-arroz-bianca': arroz.url, 'panela-pressao-pe60': pressao.url, 'multiprocessador-turbo-chef': multiprocessador.url, 'liquidificador-promo': liquidificador.url };
+export const addonImage: Record<AddonId, string> = { 'lanterna-ultra-brilho': '/produto/lanterna-uso.jpg', 'bateria-extra-18650': '/produto/bateria-extra.jpg', 'projetor-papai-noel': santa.url, 'projetor-solar-natal': solar.url, 'luzes-jardim-natal': garden.url, 'arvore-natal-kit': arvore.url, 'frigideiras-caribe': frigideiras.url, 'mixer-m14': mixer.url, 'cesto-silicone': cesto.url, jacket: jacket.url, lavadora: lavadora.url, 'wash-kit': kit.url, athlon: athlon.url, compressor: compressor.url, charger: charger.url, comunicador: comunicador.url, luva: luva.url, lona: lona.url, cavalete: cavalete.url, 'mini-bomba': bomba.url, 'liquidificador-l99': liquidificador.url, 'panela-arroz-bianca': arroz.url, 'panela-pressao-pe60': pressao.url, 'multiprocessador-turbo-chef': multiprocessador.url, 'liquidificador-promo': liquidificador.url };
 
 export const addonShort: Record<AddonId, string> = {
   'projetor-papai-noel': 'Papai Noel de 2 m projetado · Controle remoto · Estaca de jardim',
   'projetor-solar-natal': 'Energia solar · À prova d\'água · Sem instalação',
   'arvore-natal-kit': '120, 150 ou 180 cm · Verde ou Nevada · Até 58 itens',
   'lanterna-ultra-brilho': '58000 lumens · LED Cree T6 · 2 baterias 18650 · Carregadores bivolt e veicular',
+  'bateria-extra-18650': 'Bateria 18650 extra · Compatível com a lanterna · 1 unidade',
   'luzes-jardim-natal': 'Cenas animadas · Controle pelo app · Solar e à prova d\'água',
   'frigideiras-caribe': '3 peças · Alumínio · Antiaderente Starflon Max · Preto',
   'mixer-m14': '3 em 1 · Mixer, miniprocessador e batedor · 127V',
@@ -55,6 +56,7 @@ export const addonDetails: Record<AddonId, string[]> = {
   'projetor-papai-noel': ['Projetor holográfico que mostra um Papai Noel de até 2 metros de altura na sua fachada, janela ou parede.', 'Acompanha controle remoto para trocar as animações e ligar ou desligar à distância.', 'Montagem fácil com estaca de jardim, sem ferramentas.', 'Ideal para decorar a frente da casa no Natal.'],
   'projetor-solar-natal': ['Projetor de Natal MerryDecor carregado por energia solar, sem fios nem tomada.', 'Resistente à chuva e ao tempo, feito para ficar ao ar livre.', 'Dois desenhos disponíveis: flocos de neve e Natal.', 'Não precisa de instalação: é só fincar no jardim.'],
   'arvore-natal-kit': ['Kit completo de árvore de Natal: árvore cheia, pisca-pisca LED, ponteira estrela e enfeites. Monte sua decoração em minutos.', 'Escolha a altura (120, 150 ou 180 cm), a cor (Verde ou Nevada) e a voltagem do pisca (110V ou 220V).', 'Kit 120 cm – 46 itens: árvore premium 110 galhos, pisca-pisca LED, ponteira estrela, 8 bolas vermelhas + 8 douradas, 6 bengalas, 1 festão e 12 laços.', 'Kit 150 cm – 58 itens: árvore, pisca-pisca LED, ponteira estrela, 12 bolas (5 cm), 6 bengalas, 1 festão, 12 tambores, 12 pacotinhos de presente e 12 laços.', 'Kit 180 cm – 58 itens: árvore, pisca LED 8 funções sequenciais, ponteira estrela, 12 bolas (5 cm), 6 bengalas, 1 festão, 12 tambores, 12 pacotinhos de presente e 12 laços.', 'Enviado exatamente como escolhido nas variações.'],
+  'bateria-extra-18650': ['Bateria recarregável 18650 avulsa.', 'Compatível com a lanterna Ultra Brilho.', 'A lanterna já acompanha 2 baterias; esta é uma unidade extra.'],
   'lanterna-ultra-brilho': [
     'Potência extrema: 58.000 lumens e LED Cree T6 para iluminação superior em qualquer ambiente.',
     'Versatilidade total: foco ajustável e modos Alto/Baixo/SOS, ideal para caça ou falta de luz.',

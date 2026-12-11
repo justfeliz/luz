@@ -35,25 +35,27 @@ export const storeProductIds = ['lanterna-ultra-brilho'] as const;
 /** Former storefront products, kept valid for historical orders. */
 export const legacyStoreProductIds = ['arvore-natal-kit', 'projetor-papai-noel', 'projetor-solar-natal', 'luzes-jardim-natal', 'liquidificador-l99', 'panela-arroz-bianca', 'multiprocessador-turbo-chef'] as const;
 export const checkoutAddonIds = ['panela-pressao-pe60', 'frigideiras-caribe', 'mixer-m14', 'cesto-silicone'] as const;
+/** Order bump offered only with the flashlight. */
+export const extraBatteryAddonIds = ['bateria-extra-18650'] as const;
 /** Promoção "leve também" do checkout: liquidificador a R$ 48,00 (preço promocional, distinto da loja). */
 export const promoAddonIds = ['liquidificador-promo'] as const;
-export const addonIds = [...new Set(['jacket', ...simpleAddonIds, ...checkoutAddonIds, ...storeProductIds, ...legacyStoreProductIds, ...promoAddonIds] as const)];
+export const addonIds = [...new Set(['jacket', ...simpleAddonIds, ...checkoutAddonIds, ...extraBatteryAddonIds, ...storeProductIds, ...legacyStoreProductIds, ...promoAddonIds] as const)];
 export type AddonId = typeof addonIds[number];
 export const christmasCheckoutAddonIds = ['projetor-papai-noel', 'projetor-solar-natal', 'luzes-jardim-natal'] as const;
 /** Checkout extras are only shown when they make sense for the product being bought. */
 export const checkoutOffers = (primaryId?: AddonId) => {
-  if (primaryId === 'lanterna-ultra-brilho') return [];
+  if (primaryId === 'lanterna-ultra-brilho') return [...extraBatteryAddonIds];
   if (primaryId === 'arvore-natal-kit') return [...christmasCheckoutAddonIds];
   return [...checkoutAddonIds, ...christmasCheckoutAddonIds].filter(id => id !== primaryId);
 };
 export const addonSchema = z.union([
  z.object({ id: z.literal('jacket'), size: z.enum(jacketSizes) }).strict(),
- z.object({ id: z.enum([...simpleAddonIds, ...checkoutAddonIds, ...storeProductIds, ...legacyStoreProductIds, ...promoAddonIds]) }).strict(),
+ z.object({ id: z.enum([...simpleAddonIds, ...checkoutAddonIds, ...extraBatteryAddonIds, ...storeProductIds, ...legacyStoreProductIds, ...promoAddonIds]) }).strict(),
 ]);
 export const addonsSchema = z.array(addonSchema).max(addonIds.length).refine(items => new Set(items.map(item => item.id)).size === items.length, 'Adicional duplicado');
 export type CheckoutAddon = z.infer<typeof addonSchema>;
 /** Prices in cents. Fixed by the owner: lavadora, athlon. The rest are 50% off the reference price, then raised 20% (2026-11-03). */
-export const addonPriceCents: Record<AddonId, number> = { 'frigideiras-caribe': 4300, 'mixer-m14': 3800, 'cesto-silicone': 999, jacket: 3907, lavadora: 7678, 'wash-kit': 3104, athlon: 11478, compressor: 3698, charger: 2334, comunicador: 16199, luva: 3415, lona: 4794, cavalete: 7194, 'mini-bomba': 4794, 'liquidificador-l99': 9000, 'panela-arroz-bianca': 12150, 'panela-pressao-pe60': 7200, 'multiprocessador-turbo-chef': 28499, 'liquidificador-promo': 4800, 'projetor-papai-noel': 2990, 'projetor-solar-natal': 6990, 'luzes-jardim-natal': 10990, 'arvore-natal-kit': 6800, 'lanterna-ultra-brilho': 8990 };
+export const addonPriceCents: Record<AddonId, number> = { 'frigideiras-caribe': 4300, 'mixer-m14': 3800, 'cesto-silicone': 999, jacket: 3907, lavadora: 7678, 'wash-kit': 3104, athlon: 11478, compressor: 3698, charger: 2334, comunicador: 16199, luva: 3415, lona: 4794, cavalete: 7194, 'mini-bomba': 4794, 'liquidificador-l99': 9000, 'panela-arroz-bianca': 12150, 'panela-pressao-pe60': 7200, 'multiprocessador-turbo-chef': 28499, 'liquidificador-promo': 4800, 'projetor-papai-noel': 2990, 'projetor-solar-natal': 6990, 'luzes-jardim-natal': 10990, 'arvore-natal-kit': 6800, 'lanterna-ultra-brilho': 8990, 'bateria-extra-18650': 3490 };
 /** Reference (struck-through) price in cents for the 50%-off items. */
 export const addonListPriceCents: Partial<Record<AddonId, number>> = { compressor: 7396, charger: 4668, comunicador: 32398, luva: 6829, lona: 9588, cavalete: 14388, 'mini-bomba': 9588, 'liquidificador-l99': 15990, 'panela-arroz-bianca': 22990, 'multiprocessador-turbo-chef': 31700, 'liquidificador-promo': 15990, 'projetor-papai-noel': 17990, 'projetor-solar-natal': 25990, 'luzes-jardim-natal': 31990, 'arvore-natal-kit': 13600 };
 export const addonNames: Record<AddonId, string> = {
@@ -62,6 +64,7 @@ export const addonNames: Record<AddonId, string> = {
  'luzes-jardim-natal': 'Luzes de Natal para Jardim JollyPorch · Controle pelo App',
  'arvore-natal-kit': 'Árvore de Natal Kit Completo · Enfeites + Pisca-Pisca LED',
  'lanterna-ultra-brilho': 'Lanterna Ultra Brilho Longo Alcance 100% Inox',
+ 'bateria-extra-18650': 'Bateria 18650 Extra · Recarregável',
  'frigideiras-caribe': 'Jogo de Frigideiras Tramontina Caribe Preto · 3 Peças',
  'mixer-m14': 'Mixer Mondial Turbo 3 em 1 M-14 · 127V',
  'cesto-silicone': 'Cesto de Silicone Quadrado com Alças para Air Fryer · 20 × 20 cm',
