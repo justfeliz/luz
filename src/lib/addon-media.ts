@@ -31,7 +31,7 @@ import type { AddonId } from '@/lib/checkout-rules';
 
 /** Extra gallery photos (after the main addonImage) and demo videos per store product. */
 export const addonGallery: Partial<Record<AddonId, string[]>> = {
-  'lanterna-ultra-brilho': ['/produto/lanterna-uso.jpg', '/produto/lanterna-branco.jpg', '/produto/lanterna-baterias.jpg', '/produto/lanterna-bateria-mao.jpg'],
+  'lanterna-ultra-brilho': ['/produto/lanterna-uso.jpg', '/produto/lanterna-baterias.jpg', '/produto/lanterna-bateria-mao.jpg'],
   'projetor-papai-noel': [santa_1_jpg, santa_2_jpg, santa_3_jpg, santa_4_jpg].map(a => a.url),
   'projetor-solar-natal': [solar_1_jpg, solar_2_jpg, solar_3_jpg, solar_4_jpg].map(a => a.url),
   'luzes-jardim-natal': [garden_1_jpg, garden_2_jpg, garden_3_jpg, garden_4_jpg].map(a => a.url),
