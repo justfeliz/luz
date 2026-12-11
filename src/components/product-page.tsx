@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@
 import { STORE_NAME, storeAvatar } from "@/lib/store-brand";
 import { addonNames, addonPriceCents, addonListPriceCents, treeSizes, treeColors, treeVoltages, treeSizeCents, treeSizeListCents, treeSizeItems, treeOption, standaloneCents, type AddonId } from "@/lib/checkout-rules";
 import { readStoreCart, writeStoreCart, addStoreCartItem, setStoreCartQty, removeStoreCartItem, storeCartCount, storeCartSubtotalCents, storeCartCheckout, storeCartMaxQty, type StoreCartItem } from "@/lib/store-cart";
-import { treeVariantImage, addonGallery, addonVideos } from "@/lib/addon-media";
+import { treeVariantImage, addonGallery, addonVideos, addonCreatives } from "@/lib/addon-media";
 import { addonImage, addonDetails, addonShort, addonIncludes } from "@/lib/addon-catalog";
 import { AddonGallery, AddonVideos } from "@/components/addon-media";
 import { track, setLeadPage } from "@/lib/lead-tracker";
@@ -213,7 +213,7 @@ export function ProductPage({ id }: { id: AddonId }) {
 
         <Gap />
         <section className="space-y-2 px-4 py-3">
-          {photos.map((src, i) => <img key={src} src={src} alt={`${addonNames[id]} — foto ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded bg-muted/40 object-contain" />)}
+          {(addonCreatives[id] ?? photos).map((src, i) => <img key={src} src={src} alt={`${addonNames[id]} — imagem ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded bg-muted/40 object-contain" />)}
         </section>
 
         <Gap />

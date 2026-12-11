@@ -38,6 +38,11 @@ export const addonGallery: Partial<Record<AddonId, string[]>> = {
   'arvore-natal-kit': [arvore_2, arvore_3, arvore_4, arvore_5, arvore_6, arvore_7, arvore_8, arvore_9].map(a => a.url),
 };
 
+/** Wider captioned images shown below the product description. */
+export const addonCreatives: Partial<Record<AddonId, string[]>> = {
+  'lanterna-ultra-brilho': ['/produto/creative-1.jpg', '/produto/creative-2.jpg', '/produto/creative-3.jpg', '/produto/creative-4.jpg', '/produto/creative-5.jpg', '/produto/creative-6.jpg'],
+};
+
 export const addonVideos: Partial<Record<AddonId, string[]>> = {
   'projetor-solar-natal': [projetor_solar_demo_mp4.url],
   'luzes-jardim-natal': [luzes_jardim_demo_1_mp4, luzes_jardim_demo_2_mp4, luzes_jardim_demo_3_mp4, luzes_jardim_demo_4_mp4].map(a => a.url),
