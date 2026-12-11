@@ -31,9 +31,9 @@ function edgeInfo(): Edge {
   // Requests forwarded by the Vercel deployment carry the real visitor in x-visitor-* headers.
   const v = h.get("x-visitor-ip") ? { ip: h.get("x-visitor-ip"), country: h.get("x-visitor-country"), city: h.get("x-visitor-city"), region: h.get("x-visitor-region") } : null;
   const ip = v ? v.ip : (h.get("cf-connecting-ip") ?? h.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || null;
-  const country = v ? v.country : cf?.country ?? h.get("cf-ipcountry") ?? null;
-  const rawCity = v ? v.city : cf?.city ?? h.get("cf-ipcity");
-  const region = v ? v.region : cf?.regionCode ?? h.get("cf-region-code") ?? cf?.region ?? h.get("cf-region");
+  const country = v ? v.country : cf?.country ?? h.get("cf-ipcountry") ?? h.get("x-vercel-ip-country") ?? null;
+  const rawCity = v ? v.city : cf?.city ?? h.get("cf-ipcity") ?? h.get("x-vercel-ip-city");
+  const region = v ? v.region : cf?.regionCode ?? h.get("cf-region-code") ?? cf?.region ?? h.get("cf-region") ?? h.get("x-vercel-ip-country-region");
   let city = rawCity;
   if (city) { try { city = decodeURIComponent(city); } catch { /* keep raw */ } }
   return { ip, country: country ?? null, city: cleanCity(city), region: cleanRegion(region) };

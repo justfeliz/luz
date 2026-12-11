@@ -1,7 +1,6 @@
-// Storefront address used for payment notifications, share links and ad tracking.
-// Change this when the production domain changes.
-export const SITE_ORIGIN = "https://luzevela.com";
+// Public storefront address used for payment notifications, share links and ads.
+// Set SITE_ORIGIN on the host (Vercel) to the deployed domain.
+const serverOrigin = typeof process !== "undefined" ? process.env["SITE_ORIGIN"] : undefined;
+const buildOrigin = import.meta.env["VITE_SITE_ORIGIN"] as string | undefined;
 
-// Legacy Lovable backend kept only for the optional Vercel proxy until the
-// storefront is fully hosted on its own infrastructure.
-export const BACKEND_ORIGIN = "https://dingobel.lovable.app";
+export const SITE_ORIGIN = (serverOrigin || buildOrigin || "https://luzevela.com").replace(/\/+$/, "");

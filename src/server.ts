@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { BACKEND_ORIGIN } from "./lib/site-origin";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -45,56 +44,24 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// On Vercel the backend keys live only in Lovable hosting, so payments, orders,
-// webhooks and tracking are forwarded to the Lovable-published origin.
-const LOVABLE_ORIGIN = BACKEND_ORIGIN;
-
-async function proxyBackendOnVercel(request: Request): Promise<Response | null> {
-  const onVercel = typeof process !== "undefined" && !!process.env?.["VERCEL"];
-  if (!onVercel) return null;
+// Cloudflare exposes /cdn-cgi/trace; Vercel exposes the visitor country through
+// its edge headers. This endpoint keeps the browser region check working on Vercel.
+function edgeGeoResponse(request: Request): Response | null {
   const url = new URL(request.url);
-  // Vercel has no /cdn-cgi/trace; expose the visitor country for the pixel region check.
-  if (url.pathname === "/__geo") {
-    return Response.json({ host: url.hostname, loc: request.headers.get("x-vercel-ip-country") ?? null }, { headers: { "cache-control": "no-store" } });
-  }
-  if (!url.pathname.startsWith("/_serverFn") && !url.pathname.startsWith("/api/")) return null;
-  const origin = request.headers.get("origin");
-  if (url.pathname.startsWith("/_serverFn") && origin && origin !== url.origin) {
-    return new Response("Forbidden", { status: 403 });
-  }
-  const headers = new Headers(request.headers);
-  headers.delete("host");
-  // Same-origin checks run on the Lovable side, so present the request as coming from there.
-  headers.set("origin", LOVABLE_ORIGIN);
-  headers.delete("referer");
-  for (const name of ["x-visitor-ip", "x-visitor-country", "x-visitor-city", "x-visitor-region"]) headers.delete(name);
-  // Pass the real visitor network/location (otherwise Lovable sees Vercel's server).
-  const h = request.headers;
-  const ip = (h.get("x-real-ip") ?? h.get("x-forwarded-for") ?? "").split(",")[0]?.trim();
-  if (ip) headers.set("x-visitor-ip", ip);
-  for (const [from, to] of [["x-vercel-ip-country", "x-visitor-country"], ["x-vercel-ip-city", "x-visitor-city"], ["x-vercel-ip-country-region", "x-visitor-region"]] as const) {
-    const v = h.get(from); if (v) headers.set(to, v);
-  }
-  const hasBody = request.method !== "GET" && request.method !== "HEAD";
-  let res: Response;
-  try { res = await fetch(LOVABLE_ORIGIN + url.pathname + url.search, {
-    method: request.method,
-    headers,
-    body: hasBody ? await request.arrayBuffer() : null,
-    redirect: "manual",
-  }); } catch {
-    return new Response("Service unavailable", { status: 503, headers: { "cache-control": "no-store" } });
-  }
-  const out = new Headers(res.headers);
-  out.delete("content-encoding");
-  out.delete("content-length");
-  return new Response(res.body, { status: res.status, headers: out });
+  if (url.pathname !== "/__geo") return null;
+  return Response.json(
+    {
+      host: url.hostname,
+      loc: request.headers.get("x-vercel-ip-country") ?? null,
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
 }
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    const proxied = await proxyBackendOnVercel(request);
-    if (proxied) return proxied;
+    const geo = edgeGeoResponse(request);
+    if (geo) return geo;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
