@@ -118,7 +118,3 @@ GRANT EXECUTE ON FUNCTION public.complete_utmify_order(uuid,uuid,text,text,boole
 ALTER TABLE public.integration_settings ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.integration_settings FROM anon, authenticated;
 GRANT ALL ON public.integration_settings TO service_role;ALTER TABLE public.payment_settings ADD COLUMN IF NOT EXISTS gateway_fees jsonb NOT NULL DEFAULT '{}'::jsonb;
--- Storage bucket used by customer payment receipts.
-insert into storage.buckets (id, name, public)
-values ('payment-receipts', 'payment-receipts', false)
-on conflict (id) do nothing;
